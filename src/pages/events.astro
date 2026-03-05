@@ -1,0 +1,70 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { singingEvents } from '../data/events';
+---
+
+<MainLayout title="Events" active="events">
+  <h1>Singing Events</h1>
+  <p class="muted">Browse upcoming competitions, event rules, and register as a participant.</p>
+
+  <h2 class="section-title">Event Calendar & Details</h2>
+  <section class="grid">
+    {
+      singingEvents.map((event) => (
+        <article class="card" id={event.id}>
+          <h3>{event.title}</h3>
+          <p class="muted">{event.date} • {event.venue}</p>
+          <p><strong>Category:</strong> {event.category}</p>
+          <p><strong>Rules:</strong></p>
+          <ul>
+            {event.rules.map((rule) => <li>{rule}</li>)}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <h2 id="register" class="section-title">Participant Registration</h2>
+  <section class="card">
+    <form>
+      <label>
+        Full Name
+        <input type="text" name="name" required placeholder="Your full name" />
+      </label>
+
+      <label>
+        Email
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </label>
+
+      <label>
+        Phone
+        <input type="tel" name="phone" required placeholder="+1 555 010 1234" />
+      </label>
+
+      <label>
+        Select Event
+        <select name="event" required>
+          <option value="">Choose an event</option>
+          {singingEvents.map((event) => <option value={event.id}>{event.title}</option>)}
+        </select>
+      </label>
+
+      <label>
+        Category
+        <select name="category" required>
+          <option value="solo">Solo</option>
+          <option value="duet">Duet</option>
+          <option value="group">Group</option>
+        </select>
+      </label>
+
+      <label>
+        Performance Notes
+        <textarea name="notes" placeholder="Song choice, accompaniment details, or special requirements"></textarea>
+      </label>
+
+      <button class="btn btn-primary" type="submit">Submit Registration</button>
+    </form>
+  </section>
+</MainLayout>

@@ -1,0 +1,30 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const galleryItems = [
+  { type: 'Photo', title: 'Finalists Group Performance', desc: 'Annual grand finale - crowd favorite.' },
+  { type: 'Photo', title: 'Junior Melody Winners', desc: 'Award ceremony and recognition.' },
+  { type: 'Video', title: 'Behind the Stage', desc: 'Rehearsals, coaching moments, and warm-ups.' },
+  { type: 'Video', title: 'Judges Highlights', desc: 'Feedback sessions and scoring insights.' },
+];
+---
+
+<MainLayout title="Gallery" active="gallery">
+  <h1>Gallery</h1>
+  <p class="muted">Moments from our previous singing events, performances, and celebrations.</p>
+
+  <section class="grid" style="margin-top: 1rem;">
+    {
+      galleryItems.map((item) => (
+        <article class="card">
+          <span class="badge">{item.type}</span>
+          <h3 style="margin-top: 0.7rem;">{item.title}</h3>
+          <p class="muted">{item.desc}</p>
+          <div class="card" style="margin-top: 0.7rem; background: rgba(17,24,39,0.4); border-style: dashed;">
+            <p class="muted" style="margin: 0;">Placeholder preview area for {item.type.toLowerCase()} media</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</MainLayout>

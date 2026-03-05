@@ -1,0 +1,46 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Contact" active="contact">
+  <h1>Contact Us</h1>
+  <p class="muted">Have questions about registration, sponsorships, or collaborations? Reach out anytime.</p>
+
+  <section class="two-col" style="margin-top: 1rem;">
+    <article class="card">
+      <h2 style="margin-top: 0;">Inquiry Form</h2>
+      <form>
+        <label>
+          Full Name
+          <input type="text" name="name" required placeholder="Your name" />
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+
+        <label>
+          Subject
+          <input type="text" name="subject" required placeholder="How can we help?" />
+        </label>
+
+        <label>
+          Message
+          <textarea name="message" required placeholder="Type your message"></textarea>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Send Inquiry</button>
+      </form>
+    </article>
+
+    <article class="card">
+      <h2 style="margin-top: 0;">Contact Details</h2>
+      <p><strong>Email:</strong> hello@eventsmusic.com</p>
+      <p><strong>Phone:</strong> +1 (555) 201-9087</p>
+      <p><strong>Address:</strong> 245 Harmony Avenue, Music District</p>
+      <p><strong>Social:</strong> @eventsmusic (Instagram, YouTube, Facebook)</p>
+      <p class="muted">Office Hours: Monday to Saturday, 9:00 AM - 6:00 PM</p>
+    </article>
+  </section>
+</MainLayout>

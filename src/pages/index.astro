@@ -1,0 +1,44 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { singingEvents } from '../data/events';
+
+const nextEvent = singingEvents[0];
+---
+
+<MainLayout title="Home" active="home">
+  <section class="hero">
+    <span class="badge">Upcoming Highlight</span>
+    <h1>Celebrate Voices, Discover Talent, Build Musical Community.</h1>
+    <p>
+      Events organizes vibrant singing competitions that connect artists and audiences through unforgettable performances.
+      Register now, reserve your seats, and join the stage experience.
+    </p>
+
+    <div class="card">
+      <h3>{nextEvent.title}</h3>
+      <p class="muted">{nextEvent.date} • {nextEvent.venue}</p>
+      <p>{nextEvent.category}</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/events#register">Register as Participant</a>
+      <a class="btn btn-secondary" href="/events">Buy Tickets / View Events</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">Why Join Events?</h2>
+  <section class="grid">
+    <article class="card">
+      <h3>Professional Stage Setup</h3>
+      <p class="muted">Industry-standard audio and lighting for every participant and audience member.</p>
+    </article>
+    <article class="card">
+      <h3>Transparent Judging</h3>
+      <p class="muted">Structured scoring criteria shared before each event for fair and clear evaluation.</p>
+    </article>
+    <article class="card">
+      <h3>Growth Opportunities</h3>
+      <p class="muted">Networking with music coaches, producers, and performance mentors.</p>
+    </article>
+  </section>
+</MainLayout>
